@@ -60,17 +60,18 @@
   <main>
 <p>Spline Edit Tool is an Unreal Engine editor plugin for editing spline components: copy and paste spline point data between splines, flip splines, move the start point, insert points, straighten point runs, build arc corners, zero point heights, distribute and optimize points, offset splines, rebuild a spline as an arc, and export splines to Photoshop JSX or SVG.</p>
 <ul>
-<li>Version 1.1.6 — Unreal Engine 5.8 and Unreal Engine 5.2</li>
+<li>Version 1.1.7 — Unreal Engine 5.8 and Unreal Engine 5.2</li>
 <li>Version 1.0.0 — Unreal Engine 5.2</li>
 <li>Platform: Windows 64-bit editor</li>
 <li>Publisher: KuMuZhou — 2412911081@qq.com</li>
+<li>Online documentation: https://kumuzhou.github.io/spline-edit-tool-docs/</li>
 </ul>
 <hr>
 <h2 id="sec-1-requirements">1. Requirements</h2>
 <table>
 <thead><tr><th>Item</th><th>Requirement</th></tr></thead>
 <tbody>
-<tr><td>Unreal Engine</td><td>5.8 or 5.2 (plugin version 1.1.6 builds for both)</td></tr>
+<tr><td>Unreal Engine</td><td>5.8 or 5.2 (plugin version 1.1.7 builds for both)</td></tr>
 <tr><td>Platform</td><td>Windows 64-bit editor</td></tr>
 <tr><td>Project type</td><td>C++ project (the plugin ships as source and compiles with your project)</td></tr>
 <tr><td>Compiler</td><td>UE 5.8: Visual Studio 2022 with the MSVC v14.38+ C++ toolchain and a Windows 10/11 SDK. UE 5.2: Visual Studio 2019 or later with the Unreal Engine C++ toolchain.</td></tr>
@@ -104,7 +105,7 @@
 SplineEditTool.Language 0        # English
 SplineEditTool.Language 1        # Simplified Chinese</code></pre>
 <p>Without an argument the command prints the current mode. <code>system</code>, <code>-1</code>, <code>en</code>/<code>english</code> and <code>zh</code>/<code>chinese</code> are accepted as aliases.</p>
-<p>The panel reopens to apply the change, and the choice is saved in <code>Config/DefaultEditorPerProjectUserSettings.ini</code> under the <code>[SplineEditTool]</code> section, key <code>Language</code> (<code>-1</code> = follow system, <code>0</code> = English, <code>1</code> = Simplified Chinese). English is compiled into the source, so strings that have no Chinese entry (file extensions, generated JSX/SVG data, log lines) stay English in both languages.</p>
+<p>The panel refreshes immediately (panel texts, tab title and menu entries), and the choice is saved in <code>Config/DefaultEditorPerProjectUserSettings.ini</code> under the <code>[SplineEditTool]</code> section, key <code>Language</code> (<code>-1</code> = follow system, <code>0</code> = English, <code>1</code> = Simplified Chinese). English is compiled into the source, so strings that have no Chinese entry (file extensions, generated JSX/SVG data, log lines) stay English in both languages.</p>
 <p>&gt; If you need an English-only editor while the system language is Chinese, switch the button to <code>English</code> or run <code>SplineEditTool.Language 0</code>.</p>
 <h2 id="sec-4-quick-start">4. Quick start</h2>
 <p>1. Select an Actor that has a <strong>Spline Component</strong> (or select the component itself in the Details panel). 2. Click <strong>Copy Points</strong>. 3. Select one or more target splines. 4. Click <strong>Paste Points</strong>.</p>
