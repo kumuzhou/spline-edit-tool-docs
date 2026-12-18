@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spline Edit Tool — Documentation</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1d2129; --muted:#5b6472; --bg:#ffffff; --panel:#f6f8fa; --line:#e3e7ee; --accent:#0a6cff; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6e9ef; --muted:#9aa4b2; --bg:#14171c; --panel:#1b1f26; --line:#2b313a; --accent:#5b9dff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+  header.hero { border-bottom:1px solid var(--line); background:var(--panel); padding:44px 0 28px; }
+  header.hero h1 { margin:0 0 6px; font-size:34px; letter-spacing:-.02em; }
+  header.hero .meta { color:var(--muted); font-size:15px; }
+  .layout { display:grid; grid-template-columns:230px minmax(0,1fr); gap:44px; padding:32px 0 64px; }
+  nav.toc { position:sticky; top:20px; align-self:start; font-size:14px; }
+  nav.toc h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 10px; }
+  nav.toc a { display:block; padding:4px 8px; color:var(--muted); text-decoration:none; border-left:2px solid transparent; }
+  nav.toc a:hover { color:var(--accent); border-left-color:var(--accent); }
+  main h2 { margin:42px 0 12px; font-size:24px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  main h3 { margin:28px 0 8px; font-size:19px; }
+  main h4 { margin:22px 0 6px; font-size:17px; }
+  main p { margin:10px 0; }
+  main ul { margin:10px 0; padding-left:22px; }
+  main li { margin:4px 0; }
+  main hr { border:0; border-top:1px solid var(--line); margin:36px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; font-size:13.5px; background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:1px 5px; }
+  pre { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px 16px; overflow:auto; }
+  pre code { border:0; background:none; padding:0; font-size:13px; }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:15px; }
+  th, td { border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top; }
+  th { background:var(--panel); }
+  a { color:var(--accent); }
+  footer { border-top:1px solid var(--line); color:var(--muted); font-size:14px; padding:22px 0 40px; }
+  @media (max-width:900px) { .layout { grid-template-columns:1fr; gap:24px; } nav.toc { position:static; } }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <h1>Spline Edit Tool — Documentation</h1>
+  <div class="meta">Spline Edit Tool for Unreal Engine 5.8 / 5.2 &nbsp;·&nbsp; KuMuZhou &nbsp;·&nbsp; 2412911081@qq.com</div>
+</div></header>
+<div class="wrap layout">
+  <nav class="toc">
+      <h2>Contents</h2>
+      <a href="#sec-1-requirements">1. Requirements</a>
+      <a href="#sec-2-installation">2. Installation</a>
+      <a href="#sec-3-opening-the-panel">3. Opening the panel</a>
+      <a href="#sec-4-quick-start">4. Quick start</a>
+      <a href="#sec-5-space-modes">5. Space modes</a>
+      <a href="#sec-6-clipboard-and-paste">6. Clipboard and paste</a>
+      <a href="#sec-7-spline-tools">7. Spline tools</a>
+      <a href="#sec-8-point-tools">8. Point tools</a>
+      <a href="#sec-9-export">9. Export</a>
+      <a href="#sec-10-undo">10. Undo</a>
+      <a href="#sec-11-troubleshooting">11. Troubleshooting</a>
+      <a href="#sec-12-support">12. Support</a>
+  </nav>
+  <main>
+<p>Spline Edit Tool is an Unreal Engine editor plugin for editing spline components: copy and paste spline point data between splines, flip splines, move the start point, insert points, straighten point runs, build arc corners, zero point heights, distribute and optimize points, offset splines, rebuild a spline as an arc, and export splines to Photoshop JSX or SVG.</p>
+<ul>
+<li>Version 1.1.6 — Unreal Engine 5.8 and Unreal Engine 5.2</li>
+<li>Version 1.0.0 — Unreal Engine 5.2</li>
+<li>Platform: Windows 64-bit editor</li>
+<li>Publisher: KuMuZhou — 2412911081@qq.com</li>
+</ul>
+<hr>
+<h2 id="sec-1-requirements">1. Requirements</h2>
+<table>
+<thead><tr><th>Item</th><th>Requirement</th></tr></thead>
+<tbody>
+<tr><td>Unreal Engine</td><td>5.8 or 5.2 (plugin version 1.1.6 builds for both)</td></tr>
+<tr><td>Platform</td><td>Windows 64-bit editor</td></tr>
+<tr><td>Project type</td><td>C++ project (the plugin ships as source and compiles with your project)</td></tr>
+<tr><td>Compiler</td><td>UE 5.8: Visual Studio 2022 with the MSVC v14.38+ C++ toolchain and a Windows 10/11 SDK. UE 5.2: Visual Studio 2019 or later with the Unreal Engine C++ toolchain.</td></tr>
+</tbody></table>
+<p>The plugin has no runtime dependencies and uses only Unreal Engine modules.</p>
+<h2 id="sec-2-installation">2. Installation</h2>
+<h3 id="sec-project-plugin-recommended">Project plugin (recommended)</h3>
+<p>1. Close the Unreal Editor. 2. Copy the <code>SplineEditTool</code> folder to <code>&lt;YourProject&gt;/Plugins/SplineEditTool</code>. 3. Right-click your <code>.uproject</code> and choose <strong>Generate Visual Studio project files</strong>. 4. Build the <strong>Development Editor</strong> target for your project. 5. Open the project. The plugin is enabled by default.</p>
+<h3 id="sec-engine-plugin">Engine plugin</h3>
+<p>1. Close the Unreal Editor. 2. Copy the <code>SplineEditTool</code> folder to <code>&lt;UE_5.8&gt;/Engine/Plugins/Marketplace/SplineEditTool</code>. 3. Launch the editor and open <strong>Edit &gt; Plugins</strong> if you need to confirm that <strong>Spline Edit Tool</strong> is enabled.</p>
+<h2 id="sec-3-opening-the-panel">3. Opening the panel</h2>
+<p>Use any of these entry points:</p>
+<ul>
+<li><strong>Spline Tool</strong> button on the level editor toolbar (next to the Play controls).</li>
+<li><strong>Tools &gt; Spline Edit Tool</strong> menu entry.</li>
+<li>The <strong>Spline Edit Tool</strong> tab, if it is already open.</li>
+<li>Console command: <code>SplineEditTool.Open</code>.</li>
+</ul>
+<p>The panel is a nomad tab: dock it anywhere, or keep it floating. It adapts from a two-column layout to a stacked layout when the window is narrow.</p>
+<h3 id="sec-language">Language</h3>
+<p>The in-editor text follows the editor language by default: a Chinese editor (<code>zh*</code> culture) shows the bundled Simplified Chinese translation, every other language shows the native English text. The button in the panel footer cycles through three modes:</p>
+<table>
+<thead><tr><th>Button label</th><th>Mode</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>Follow system (&lt;culture&gt;)</code></td><td>Auto (default)</td><td>Simplified Chinese on a <code>zh*</code> editor, English everywhere else</td></tr>
+<tr><td><code>English</code></td><td>English</td><td>always English</td></tr>
+<tr><td><code>Simplified Chinese</code></td><td>Chinese</td><td>always Simplified Chinese</td></tr>
+</tbody></table>
+<p>The console command takes the same values:</p>
+<pre><code>SplineEditTool.Language auto     # follow the editor language (default)
+SplineEditTool.Language 0        # English
+SplineEditTool.Language 1        # Simplified Chinese</code></pre>
+<p>Without an argument the command prints the current mode. <code>system</code>, <code>-1</code>, <code>en</code>/<code>english</code> and <code>zh</code>/<code>chinese</code> are accepted as aliases.</p>
+<p>The panel reopens to apply the change, and the choice is saved in <code>Config/DefaultEditorPerProjectUserSettings.ini</code> under the <code>[SplineEditTool]</code> section, key <code>Language</code> (<code>-1</code> = follow system, <code>0</code> = English, <code>1</code> = Simplified Chinese). English is compiled into the source, so strings that have no Chinese entry (file extensions, generated JSX/SVG data, log lines) stay English in both languages.</p>
+<p>&gt; If you need an English-only editor while the system language is Chinese, switch the button to <code>English</code> or run <code>SplineEditTool.Language 0</code>.</p>
+<h2 id="sec-4-quick-start">4. Quick start</h2>
+<p>1. Select an Actor that has a <strong>Spline Component</strong> (or select the component itself in the Details panel). 2. Click <strong>Copy Points</strong>. 3. Select one or more target splines. 4. Click <strong>Paste Points</strong>.</p>
+<p>The panel status bar shows the clipboard state and the current selection:</p>
+<pre><code>Clipboard: 12 points | Source: BP_Track_A | Relative Space
+Selection: 3 splines</code></pre>
+<p>Every edit is a single undo step: press <strong>Ctrl+Z</strong> to revert it.</p>
+<h2 id="sec-5-space-modes">5. Space modes</h2>
+<p><strong>Relative Space</strong> (checkbox, on by default) pastes point data in the target spline's local space, so the pasted shape follows the target Actor's transform. When it is off, point positions are written in world space and keep their absolute world coordinates.</p>
+<p>The status bar and every paste message name the space that was used, so you can always tell which mode produced the result.</p>
+<h2 id="sec-6-clipboard-and-paste">6. Clipboard and paste</h2>
+<table>
+<thead><tr><th>Control</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><strong>Copy Points</strong></td><td>Copies all points of the selected spline: point count, relative/world space, arrive/leave tangents, rotation, scale, and point type. If several splines are selected, only the first one is copied and a notice tells you so.</td></tr>
+<tr><td><strong>Paste Points</strong></td><td>Replaces all points of every selected target spline with the clipboard contents. Works with multiple targets in one undo step.</td></tr>
+<tr><td><strong>Paste First</strong></td><td>Writes the position, tangents, rotation, scale, and point type of the <strong>first clipboard point</strong> into the first point of the target. No points are added and the target keeps its existing InputKey.</td></tr>
+<tr><td><strong>Paste Last</strong></td><td>Same as <strong>Paste First</strong>, using the <strong>last clipboard point</strong> and the last point of the target.</td></tr>
+<tr><td><strong>Last as First</strong></td><td>Replaces the first point of the target with the last clipboard point.</td></tr>
+<tr><td><strong>First as Last</strong></td><td>Replaces the last point of the target with the first clipboard point.</td></tr>
+</tbody></table>
+<p><strong>Relative Space</strong> applies to every paste and insert operation.</p>
+<h2 id="sec-7-spline-tools">7. Spline tools</h2>
+<table>
+<thead><tr><th>Control</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><strong>Flip Splines</strong></td><td>Reverses the point order and swaps each point's arrive/leave tangents. The loop shape of a closed spline is unchanged, so the spline stays where it is.</td></tr>
+<tr><td><strong>Change Start</strong></td><td>Sets the point at the given index as the new start point. Indices start at 0 and the valid range is <code>1..N-1</code>. A closed spline keeps its shape; an open spline changes the curve direction.</td></tr>
+<tr><td><strong>Zero Height</strong></td><td>Sets each point's local Z to 0 (tangent Z as well), so the spline lies on the horizontal plane through the Actor. X, Y, rotation, scale, and point type are unchanged.</td></tr>
+<tr><td><strong>Offset Splines</strong></td><td>Creates a parallel spline with the same control-point behavior as the Blueprint workflow. A positive distance moves outward, a negative distance inward. The point count does not change.</td></tr>
+<tr><td><strong>Set Arc Spline</strong></td><td>Rebuilds the selected spline as an arc centered on the Actor location. Parameters: <strong>Radius</strong> (local units), <strong>Segments</strong> (3 segments produce 4 points), <strong>Angle</strong> in degrees (0–360), and <strong>Reverse</strong> to bend the arc to the other side.</td></tr>
+</tbody></table>
+<h2 id="sec-8-point-tools">8. Point tools</h2>
+<h3 id="sec-optimize-spline">Optimize Spline</h3>
+<p>Removes points that fall within the tolerance while keeping the current curve shape. It never adds points, closed loops keep their start point, and a spline needs at least 3 points before points can be removed.</p>
+<p>The icon button next to <strong>Tolerance</strong> switches between the two modes; both states draw the same gauge, so the button always reads as one control:</p>
+<ul>
+<li><strong>Circular arrow</strong> — automatic tolerance: the tool derives the value from each spline, and the tolerance label and box stay hidden.</li>
+<li><strong>Gauge needle</strong> — manual tolerance: the value to the right is used (larger removes more points, smaller preserves more of the shape).</li>
+</ul>
+<h3 id="sec-distribute-points">Distribute Points</h3>
+<p>Distributes points evenly by arc length. The lock button switches between:</p>
+<ul>
+<li><strong>Locked</strong> — re-layout with the current point count.</li>
+<li><strong>Unlocked</strong> — resample to the target count entered on the right (open splines need at least 2 points, closed loops at least 3).</li>
+</ul>
+<p>An open spline needs at least 3 points and a non-zero length; otherwise the operation reports a failure and changes nothing.</p>
+<h3 id="sec-insert-at-end-insert-at-index">Insert at End / Insert at Index</h3>
+<p>Inserts all clipboard points at the end of the target, or at a given index (<code>0..N</code>, where <code>N</code> is the original point count and means the end). Existing points are not replaced; the spline is re-indexed after insertion.</p>
+<h3 id="sec-insert-between">Insert Between</h3>
+<p>1. Hold <strong>Ctrl</strong> in the viewport and select exactly two spline points. 2. Set <strong>Count</strong> (default 1, maximum 100). 3. Click <strong>Insert Between</strong>.</p>
+<p>The new points are inserted evenly along the arc length between the two selected points. Closed splines reject a segment that crosses the seam.</p>
+<h3 id="sec-straighten-points">Straighten Points</h3>
+<p>Straightens a run of consecutive points: the points between the first and the last selection are moved onto the straight line that connects them. Select at least three consecutive points (two ends plus at least one in between) with <strong>Ctrl</strong> in the viewport, then click <strong>Straighten Points</strong>.</p>
+<h3 id="sec-make-arc-corner">Make Arc Corner</h3>
+<p>Builds a tangent arc between two straight segments, so the sides stay straight and the corner becomes round.</p>
+<p>Only the two selected corner points are modified: they move to the arc tangent points and receive a single custom tangent used for both the arriving and the leaving direction. The neighbouring points keep their position, rotation, scale, point type and tangents, and no point's rotation or scale is ever changed, so a Blueprint that drives spline meshes from <code>GetLocationAndTangentAtSplinePoint</code> keeps the mesh centred on the curve.</p>
+<ul>
+<li><strong>Two-point mode</strong> — Ctrl-select two adjacent points; each of them needs a neighbor on both sides.</li>
+<li><strong>Four-point mode</strong> — Ctrl-select four consecutive points; the first two define the incoming line, the last two define the outgoing line.</li>
+</ul>
+<p>The corner radius and angle are reported in the result message.</p>
+<h2 id="sec-9-export">9. Export</h2>
+<p>Select one or more splines, then click:</p>
+<ul>
+<li><strong>Export JSX</strong> — a Photoshop path script (<code>.jsx</code>). Run it in Photoshop with <strong>File &gt; Scripts &gt; Browse...</strong>; each spline becomes one named path.</li>
+<li><strong>Export SVG</strong> — an SVG vector file (<code>.svg</code>).</li>
+</ul>
+<p>Both use the standard system save dialog, so you can change the file name and the path. The default file name is the first selected Actor's name. Multiple splines are written to one file; paths from the same Actor receive a numeric suffix when needed.</p>
+<p>Export uses a top-view XY projection and an exact Hermite-to-Bezier conversion. Photoshop output can fit the paths to the current document.</p>
+<h2 id="sec-10-undo">10. Undo</h2>
+<p>Every operation is wrapped in a single editor transaction, so one <strong>Ctrl+Z</strong> reverts the whole edit even when several splines were changed. Success messages close with <code>undo with Ctrl+Z</code>.</p>
+<p>Undo names look like <code>Flip Splines</code>, <code>Change Spline Start</code>, <code>Paste Spline Points</code>, or <code>Create Arc Corner</code>.</p>
+<h2 id="sec-11-troubleshooting">11. Troubleshooting</h2>
+<table>
+<thead><tr><th>Message</th><th>Meaning and fix</th></tr></thead>
+<tbody>
+<tr><td><code>Clipboard is empty: select a source spline and click Copy Points first.</code></td><td>Nothing has been copied yet. Select a spline, then click <strong>Copy Points</strong>.</td></tr>
+<tr><td><code>Select a spline first: select an Actor with a Spline Component in the level, or select the Spline component directly in the Details panel.</code></td><td>The current selection does not contain spline data.</td></tr>
+<tr><td><code>Exit PIE (Play In Editor) before editing splines, otherwise the changes will not be saved to the level.</code></td><td>Stop Play In Editor before editing, so the changes are written to the level instead of the PIE instance.</td></tr>
+<tr><td><code>Hold Ctrl in the viewport to select ...</code></td><td>The point tools need a point selection made with <strong>Ctrl</strong> in the viewport.</td></tr>
+<tr><td><code>Failed: select spline points with consecutive indices (no gaps).</code></td><td>Select an unbroken run of points.</td></tr>
+<tr><td><code>Failed: the two sides are parallel, so no corner arc can be created.</code></td><td>Pick two segments that actually meet at an angle.</td></tr>
+<tr><td><code>Export failed: the system file dialog is unavailable.</code></td><td>The editor could not open a save dialog; retry, or check that a file dialog is not blocked by another window.</td></tr>
+<tr><td><code>Cannot export: no spline is exportable (at least 2 points are required).</code></td><td>The selected splines have too few points to form a path.</td></tr>
+</tbody></table>
+<h2 id="sec-12-support">12. Support</h2>
+<ul>
+<li>Publisher: KuMuZhou</li>
+<li>Email: 2412911081@qq.com</li>
+<li>Please include the plugin version, the Unreal Engine version, and the exact message text when reporting an issue.</li>
+</ul>
+<p>Copyright 2026 KuMuZhou. All Rights Reserved.</p>
+  </main>
+</div>
+<footer><div class="wrap">Copyright 2026 KuMuZhou. All Rights Reserved.</div></footer>
+</body>
+</html>
